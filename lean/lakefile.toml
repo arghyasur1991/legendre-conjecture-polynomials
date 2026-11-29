@@ -1,0 +1,15 @@
+name = "legendrePoly"
+defaultTargets = ["LegendrePoly"]
+
+# Lean and Mathlib are pinned together: this is the Mathlib commit of the v4.36.0 release.
+# Change lean-toolchain and this revision together or not at all.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Legendre's conjecture for polynomials over a finite field. One folder for each topic under LegendrePoly/
+# (Common/ is shared); every module that is present is built.
+[[lean_lib]]
+name = "LegendrePoly"
+globs = ["LegendrePoly.+"]
